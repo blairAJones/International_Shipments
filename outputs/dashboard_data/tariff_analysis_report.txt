@@ -1,0 +1,231 @@
+================================================================================
+TARIFF ANALYSIS EXPORT - 2026-01-07 10:58:41
+================================================================================
+
+Loading data from outputs/shoes_with_features.csv...
+  Loaded 165,524 rows
+
+================================================================================
+RUNNING COMPREHENSIVE TARIFF ANALYSIS
+================================================================================
+
+Filtered to data from 2022-04-01 onwards
+
+Time periods:
+  Pre-tariff: 1097 days
+  Post-tariff: 240 days
+
+Data prepared: 106,309 records
+  High-tariff origins: 66,064 shipments
+  Normal-tariff origins: 40,245 shipments
+  Potential circumvention: 1,912 shipments
+
+================================================================================
+ENHANCED TARIFF IMPACT ANALYSIS
+================================================================================
+
+=== DIFFERENCE-IN-DIFFERENCES ANALYSIS ===
+Comparing shipments FROM high-tariff vs normal-tariff origins
+
+Control group (all others - can be adj):
+  Pre:  29.392 shipments/day
+  Post: 33.342 shipments/day
+  Change: +3.950 (+13.4%)
+
+Treated group (high-tariff origins: China):
+  Pre:  53.667 shipments/day
+  Post: 29.962 shipments/day
+  Change: -23.705 (-44.2%)
+
+Difference-in-Differences Estimate:
+  DiD effect: -27.654 shipments/day (-51.5%)
+  Interpretation: Tariffs caused -51.5% change in shipments from high-tariff countries
+
+=== CIRCUMVENTION-SPECIFIC DiD ANALYSIS ===
+
+For CHINESE SUPPLIERS only:
+
+Shipping FROM China (faces tariff):
+  Pre:  49.476 shipments/day
+  Post: 24.796 shipments/day
+  Change: -24.680 (-49.9%)
+
+Shipping FROM elsewhere (avoids tariff):
+  Pre:  1.142 shipments/day
+  Post: 2.746 shipments/day
+  Change: +1.604 (+140.4%)
+
+DiD Estimate: -26.284 shipments/day (-53.1%)
+  ✓ Chinese suppliers DECREASED shipments from China
+  ✓ While INCREASING shipments from elsewhere
+  ⚠️  Strong evidence of tariff circumvention!
+
+=== INTERRUPTED TIME SERIES ANALYSIS ===
+Using raw daily data
+
+Segmented Regression Results:
+  Model without controls: R² = 0.048
+  Model with controls: R² = 0.085
+  Durbin-Watson: 2.089 (2.0 = no autocorrelation)
+
+  Pre-tariff trend: -0.0294 shipments/period
+  Immediate level change: -24.76 shipments/period
+  Post-tariff trend change: +0.1937 shipments/period
+  Weekend effect: -14.17 shipments/period
+
+=== EFFECT SIZE ANALYSIS (By Origin Country) ===
+
+Top origin countries by effect size:
+  KR:
+    Cohen's d: +0.546 (medium)
+    Rate change: 1.74 → 3.12 (+79.8%)
+  MY:
+    Cohen's d: +0.532 (medium)
+    Rate change: 0.92 → 1.96 (+111.9%)
+  CN:
+    Cohen's d: -0.437 (small)
+    Rate change: 53.67 → 29.96 (-44.2%)
+  IT:
+    Cohen's d: -0.368 (small)
+    Rate change: 0.97 → 0.37 (-62.1%)
+  SG:
+    Cohen's d: +0.288 (small)
+    Rate change: 3.91 → 4.46 (+14.3%)
+
+=== SUPPLIER MIGRATION ANALYSIS ===
+
+Thresholds:
+  Pre-tariff China volume: 50+ shipments
+  Post-tariff SE Asia volume: 10+ shipments
+  Post-tariff SE Asia rate: 0.1+ shipments/day
+No shipper column found
+
+=== CHINESE SUPPLIER ROUTING ANALYSIS ===
+
+Total Chinese supplier shipments: 62,138
+
+Seasonal Comparison (Apr-Sep only):
+  Pre-tariff: 550 days
+  Post-tariff: 240 days
+
+Chinese suppliers routing summary:
+  FROM CHINA:    57.41 → 24.80/day (-56.8%)
+  FROM ELSEWHERE: 1.08 → 2.75/day (+155.1%)
+
+Top non-China origins (post-tariff):
+  KR: 342 shipments (1.43/day)
+  DE: 96 shipments (0.40/day)
+  VN: 88 shipments (0.37/day)
+  CA: 22 shipments (0.09/day)
+  ES: 21 shipments (0.09/day)
+  MY: 14 shipments (0.06/day)
+  TW: 10 shipments (0.04/day)
+  SG: 10 shipments (0.04/day)
+  LK: 9 shipments (0.04/day)
+  IN: 8 shipments (0.03/day)
+
+=== COMPREHENSIVE STATISTICAL TESTS ===
+
+Non-China routing (Welch's t-test):
+  t = 3.987, p = 8.68e-05 ***
+
+China routing (Welch's t-test):
+  t = -10.497, p = 5.85e-24 ***
+
+Non-China routing (Mann-Whitney U):
+  U = 26727, p = 1.81e-05 ***
+
+China routing (Mann-Whitney U):
+  U = 34831, p = 6.48e-23 ***
+
+================================================================================
+SUMMARY OF FINDINGS
+================================================================================
+
+1. CAUSAL EFFECT (DiD - Origin-Based)
+   Treatment effect: -27.654 shipments/day (-51.5%)
+
+2. CIRCUMVENTION EFFECT (DiD - Chinese Suppliers)
+   Effect: -26.284 shipments/day (-53.1%)
+
+3. TEMPORAL DYNAMICS (ITSA)
+   Immediate impact: -24.76 shipments/day
+   Trend change: +0.1937 per day
+   Model fit (R²): 0.085
+
+4. EFFECT SIZES
+   Large effects: 0 countries
+   Medium effects: 2 countries
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
+
+✓ Enhanced tariff analysis complete
+
+----------------------------------------
+Computing summary statistics...
+Generating monthly time series...
+
+----------------------------------------
+Training cost prediction model (Neural Network)...
+Using device: cpu
+Filtered outliers: 106,309 → 9,236 rows (keeping 15 < cost_per_kg <= 259.7)
+Numerical: 15, Bool: 4, One-hot: 1, Embed: 6
+Train: 7,388, Test: 1,848
+Model: attention, Parameters: 30,893
+Epoch 0: Train RMSE=26.7459, Val RMSE=26.2984
+Epoch 20: Train RMSE=7.2260, Val RMSE=6.8402
+Epoch 40: Train RMSE=5.9471, Val RMSE=6.6008
+Epoch 60: Train RMSE=6.1152, Val RMSE=6.8155
+Epoch 80: Train RMSE=5.8034, Val RMSE=6.5718
+
+============================================================
+FINAL EVALUATION
+============================================================
+Train RMSE: 6.0916, R²: 0.9044
+Test RMSE: 6.8021, R²: 0.8752
+Test Adjusted R²: 0.8735
+Test MAPE: 8.88%
+
+Attention Feature Importance (Top 20):
+                        feature  attention
+                    top_company   0.081889
+                   top_supplier   0.061591
+   Category_openAI_Hiking Boots   0.046521
+     Category_openAI_Work Shoes   0.044291
+        Category_openAI_Sandals   0.043060
+    Category_openAI_Dress Shoes   0.034043
+          Category_openAI_Boots   0.029348
+         Supplier Country_emb_2   0.025732
+          Category_openAI_Shoes   0.024193
+       company_name_clean_emb_7   0.023349
+               Containers Count   0.020405
+        Carrier SCAC Code_emb_1   0.018596
+                            TEU   0.017383
+        Carrier SCAC Code_emb_3   0.016647
+       company_name_clean_emb_5   0.016101
+Category_openAI_Casual Sneakers   0.014834
+               quantity_per_teu   0.014783
+                      month_sin   0.014615
+           top_company_supplier   0.014354
+         Supplier Country_emb_7   0.012572
+Saved model to outputs/dashboard_data/nn_model.pt
+Saved metadata to outputs/dashboard_data/nn_model.meta.joblib
+  R² = 0.875, RMSE = $6.80/kg
+
+================================================================================
+SAVING RESULTS
+================================================================================
+
+✓ Exported to outputs/dashboard_data/analysis_results.json
+✓ Report saved to outputs/dashboard_data/tariff_analysis_report.txt
+
+Files created in outputs/dashboard_data/:
+  - nn_model.meta.joblib (15.3 KB)
+  - nn_model.pt (130.7 KB)
+  - model_features.json (296 bytes)
+  - cost_model.joblib (457.8 KB)
+  - tariff_analysis_report.txt (0 bytes)
+  - analysis_results.json (6.7 KB)
+  - cost_scaler.joblib (1.4 KB)

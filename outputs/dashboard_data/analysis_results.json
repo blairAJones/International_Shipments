@@ -1,0 +1,481 @@
+{
+  "did": {
+    "estimate": -27.65,
+    "pct": -51.5,
+    "p_value": 0.001,
+    "treated_pre": 53.67,
+    "treated_post": 29.96,
+    "control_pre": 29.39,
+    "control_post": 33.34,
+    "interpretation": "Statistically significant decline"
+  },
+  "circumvention": {
+    "estimate": -26.28,
+    "pct": -53.1,
+    "china_direct_change": -49.9,
+    "third_country_change": 140.4,
+    "interpretation": "Strong evidence of circumvention"
+  },
+  "routing": {
+    "china_pre": 57.41,
+    "china_post": 24.8,
+    "china_change_pct": -56.8,
+    "elsewhere_pre": 1.08,
+    "elsewhere_post": 2.75,
+    "elsewhere_change_pct": 155.1
+  },
+  "itsa": {
+    "level_change": -24.76,
+    "slope_change": 0.1937,
+    "r2": 0.085,
+    "durbin_watson": 2.09
+  },
+  "effect_sizes": [
+    {
+      "country": "KR",
+      "cohens_d": 0.546,
+      "effect": "medium",
+      "change_pct": 79.8
+    },
+    {
+      "country": "MY",
+      "cohens_d": 0.532,
+      "effect": "medium",
+      "change_pct": 111.9
+    },
+    {
+      "country": "CN",
+      "cohens_d": -0.437,
+      "effect": "small",
+      "change_pct": -44.2
+    },
+    {
+      "country": "IT",
+      "cohens_d": -0.368,
+      "effect": "small",
+      "change_pct": -62.1
+    },
+    {
+      "country": "SG",
+      "cohens_d": 0.288,
+      "effect": "small",
+      "change_pct": 14.3
+    }
+  ],
+  "statistical_tests": {
+    "ttest_nc": {
+      "t": 3.9868771682064112,
+      "p": 8.677570874357252e-05
+    },
+    "ttest_cn": {
+      "t": -10.496566032946838,
+      "p": 5.846058599153352e-24
+    },
+    "mw_nc": {
+      "u": 26727.0,
+      "p": 1.8148504638370475e-05
+    },
+    "mw_cn": {
+      "u": 34831.0,
+      "p": 6.480011643648332e-23
+    }
+  },
+  "weight_per_shipment": {
+    "pre_mean": 6188.106540623403,
+    "post_mean": 8157.143026393734,
+    "pre_median": 4860.0,
+    "post_median": 6559.0,
+    "mean_change_pct": 31.81969270962109,
+    "ttest": {
+      "t": 26.47562435440883,
+      "p": 2.671667601841044e-152
+    },
+    "mw": {
+      "u": 483993396.0,
+      "p": 0.0
+    },
+    "cohens_d": 0.24915572872367497,
+    "effect_size": "small"
+  },
+  "weight_by_origin": [
+    {
+      "country": "CN",
+      "pre_daily_kg": 368140.9090909091,
+      "post_daily_kg": 255604.5,
+      "change_pct": -30.568840982331373,
+      "p_value": 7.370506574307037e-08,
+      "effect_size_r": 0.2442226973944721
+    },
+    {
+      "country": "VN",
+      "pre_daily_kg": 93602.32545454545,
+      "post_daily_kg": 127910.925,
+      "change_pct": 36.65357605043185,
+      "p_value": 1.7451240640098195e-08,
+      "effect_size_r": -0.26029624277456653
+    },
+    {
+      "country": "SG",
+      "pre_daily_kg": 26086.763636363637,
+      "post_daily_kg": 29525.275,
+      "change_pct": 13.181057687214414,
+      "p_value": 0.07719960989336713,
+      "effect_size_r": -0.09494617224880386
+    },
+    {
+      "country": "KR",
+      "pre_daily_kg": 12681.714545454546,
+      "post_daily_kg": 24198.1125,
+      "change_pct": 90.81104856340761,
+      "p_value": 1.7879591421981697e-05,
+      "effect_size_r": -0.24813594589908106
+    },
+    {
+      "country": "MY",
+      "pre_daily_kg": 7542.961818181818,
+      "post_daily_kg": 12272.475,
+      "change_pct": 62.70100917676661,
+      "p_value": 0.07287149489816347,
+      "effect_size_r": -0.1331049517284335
+    },
+    {
+      "country": "ID",
+      "pre_daily_kg": 3807.0472727272727,
+      "post_daily_kg": 13022.054166666667,
+      "change_pct": 242.0512863066708,
+      "p_value": 4.3941698675874295e-05,
+      "effect_size_r": -0.33418972332015806
+    },
+    {
+      "country": "IT",
+      "pre_daily_kg": 2726.561818181818,
+      "post_daily_kg": 840.7833333333333,
+      "change_pct": -69.16323966224974,
+      "p_value": 0.04060701217086168,
+      "effect_size_r": 0.1752107541581226
+    },
+    {
+      "country": "DE",
+      "pre_daily_kg": 7624.318181818182,
+      "post_daily_kg": 12036.1875,
+      "change_pct": 57.865755507198855,
+      "p_value": 0.09765884585669504,
+      "effect_size_r": -0.1255841121495327
+    },
+    {
+      "country": "TW",
+      "pre_daily_kg": 5027.456363636364,
+      "post_daily_kg": 6106.741666666667,
+      "change_pct": 21.467820403908092,
+      "p_value": 0.08617644858604502,
+      "effect_size_r": -0.14012841091492767
+    },
+    {
+      "country": "IN",
+      "pre_daily_kg": 2711.5,
+      "post_daily_kg": 2623.625,
+      "change_pct": -3.240826111008667,
+      "p_value": 0.8711268251868239,
+      "effect_size_r": 0.014236509758897786
+    }
+  ],
+  "chinese_supplier_weights": {
+    "from_china": {
+      "pre_mean": 5852.760245771838,
+      "post_mean": 8457.0752814653,
+      "p": 0.0
+    },
+    "from_elsewhere": {
+      "pre_mean": 7351.866554054054,
+      "post_mean": 10677.3717754173,
+      "p": 1.1284813216306939e-05
+    }
+  },
+  "summary": {
+    "total_shipments": 106309,
+    "analysis_period": "2022-04-01 to 2025-11-27",
+    "pre_tariff_days": 1097,
+    "post_tariff_days": 239,
+    "last_updated": "2026-01-09 12:22:07",
+    "origins_count": 65,
+    "high_tariff_origins": [
+      "CN"
+    ],
+    "tariff_date": "2025-04-02"
+  },
+  "monthly": [
+    {
+      "month": "2022-04",
+      "control": 1067,
+      "treated": 1309
+    },
+    {
+      "month": "2022-05",
+      "control": 1218,
+      "treated": 2772
+    },
+    {
+      "month": "2022-06",
+      "control": 1214,
+      "treated": 2236
+    },
+    {
+      "month": "2022-07",
+      "control": 1172,
+      "treated": 1992
+    },
+    {
+      "month": "2022-08",
+      "control": 1464,
+      "treated": 2174
+    },
+    {
+      "month": "2022-09",
+      "control": 934,
+      "treated": 1786
+    },
+    {
+      "month": "2022-10",
+      "control": 942,
+      "treated": 1698
+    },
+    {
+      "month": "2022-11",
+      "control": 1133,
+      "treated": 1892
+    },
+    {
+      "month": "2022-12",
+      "control": 1124,
+      "treated": 1563
+    },
+    {
+      "month": "2023-01",
+      "control": 845,
+      "treated": 1630
+    },
+    {
+      "month": "2023-02",
+      "control": 738,
+      "treated": 1413
+    },
+    {
+      "month": "2023-03",
+      "control": 797,
+      "treated": 1548
+    },
+    {
+      "month": "2023-04",
+      "control": 917,
+      "treated": 1982
+    },
+    {
+      "month": "2023-05",
+      "control": 771,
+      "treated": 3921
+    },
+    {
+      "month": "2023-06",
+      "control": 741,
+      "treated": 1994
+    },
+    {
+      "month": "2023-07",
+      "control": 733,
+      "treated": 2126
+    },
+    {
+      "month": "2023-08",
+      "control": 818,
+      "treated": 1932
+    },
+    {
+      "month": "2023-09",
+      "control": 781,
+      "treated": 1288
+    },
+    {
+      "month": "2023-10",
+      "control": 746,
+      "treated": 1318
+    },
+    {
+      "month": "2023-11",
+      "control": 691,
+      "treated": 1170
+    },
+    {
+      "month": "2023-12",
+      "control": 591,
+      "treated": 1010
+    },
+    {
+      "month": "2024-01",
+      "control": 613,
+      "treated": 1499
+    },
+    {
+      "month": "2024-02",
+      "control": 688,
+      "treated": 1495
+    },
+    {
+      "month": "2024-03",
+      "control": 669,
+      "treated": 1004
+    },
+    {
+      "month": "2024-04",
+      "control": 707,
+      "treated": 1356
+    },
+    {
+      "month": "2024-05",
+      "control": 683,
+      "treated": 1487
+    },
+    {
+      "month": "2024-06",
+      "control": 706,
+      "treated": 1415
+    },
+    {
+      "month": "2024-07",
+      "control": 892,
+      "treated": 1384
+    },
+    {
+      "month": "2024-08",
+      "control": 809,
+      "treated": 1515
+    },
+    {
+      "month": "2024-09",
+      "control": 969,
+      "treated": 1571
+    },
+    {
+      "month": "2024-10",
+      "control": 1198,
+      "treated": 1516
+    },
+    {
+      "month": "2024-11",
+      "control": 850,
+      "treated": 1259
+    },
+    {
+      "month": "2024-12",
+      "control": 900,
+      "treated": 1201
+    },
+    {
+      "month": "2025-01",
+      "control": 1444,
+      "treated": 1405
+    },
+    {
+      "month": "2025-02",
+      "control": 836,
+      "treated": 1312
+    },
+    {
+      "month": "2025-03",
+      "control": 809,
+      "treated": 687
+    },
+    {
+      "month": "2025-04",
+      "control": 846,
+      "treated": 772
+    },
+    {
+      "month": "2025-05",
+      "control": 1007,
+      "treated": 571
+    },
+    {
+      "month": "2025-06",
+      "control": 1033,
+      "treated": 927
+    },
+    {
+      "month": "2025-07",
+      "control": 889,
+      "treated": 936
+    },
+    {
+      "month": "2025-08",
+      "control": 960,
+      "treated": 988
+    },
+    {
+      "month": "2025-09",
+      "control": 1165,
+      "treated": 1183
+    },
+    {
+      "month": "2025-10",
+      "control": 1015,
+      "treated": 1039
+    },
+    {
+      "month": "2025-11",
+      "control": 1120,
+      "treated": 788
+    }
+  ],
+  "cost_model": {
+    "model_type": "Neural Network (attention)",
+    "r2": 0.848,
+    "rmse": 7.5,
+    "adj_r2": 0.846,
+    "mape": 7.9,
+    "train_metrics": {
+      "r2": 0.925,
+      "rmse": 5.4
+    },
+    "top_features": [
+      {
+        "feature": "Category_openAI_Boots",
+        "importance": 0.1281
+      },
+      {
+        "feature": "top_company",
+        "importance": 0.0774
+      },
+      {
+        "feature": "Category_openAI_Hiking Boots",
+        "importance": 0.0566
+      },
+      {
+        "feature": "Category_openAI_Sandals",
+        "importance": 0.0464
+      },
+      {
+        "feature": "port_volume_ratio",
+        "importance": 0.0434
+      },
+      {
+        "feature": "Category_openAI_Work Shoes",
+        "importance": 0.0428
+      },
+      {
+        "feature": "Category_openAI_Dress Shoes",
+        "importance": 0.031
+      },
+      {
+        "feature": "Carrier SCAC Code_emb_6",
+        "importance": 0.0292
+      },
+      {
+        "feature": "Category_openAI_Shoes",
+        "importance": 0.0267
+      },
+      {
+        "feature": "route_id_emb_2",
+        "importance": 0.0232
+      }
+    ]
+  }
+}

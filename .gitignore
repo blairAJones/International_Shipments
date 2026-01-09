@@ -1,0 +1,30 @@
+# Environment variables (contains API keys)
+.env
+.env.local
+.env.*.local
+
+# Embeddings (large files)
+*.npy
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Data files (optional - uncomment if you don't want to track)
+*.csv
+outputs/shoes_cleaned.csv
+outputs/shoes_with_features.csv
+outputs/models/delay_model.joblib
+*.csv
+*.joblib

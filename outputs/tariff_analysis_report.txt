@@ -1,0 +1,218 @@
+================================================================================
+TARIFF IMPACT ANALYSIS - 2026-01-09 10:58:04
+================================================================================
+
+Filtered to data from 2022-04-01 onwards
+
+Time periods:
+  Pre-tariff: 1096 days
+  Post-tariff: 241 days
+
+Data prepared: 106,309 records
+  High-tariff origins: 66,064 shipments
+  Normal-tariff origins: 40,245 shipments
+  Potential circumvention: 1,912 shipments
+
+================================================================================
+ENHANCED TARIFF IMPACT ANALYSIS
+================================================================================
+
+=== DIFFERENCE-IN-DIFFERENCES ANALYSIS ===
+Comparing shipments FROM high-tariff vs normal-tariff origins
+
+Control group (all others - can be adj):
+  Pre:  29.389 shipments/day
+  Post: 33.340 shipments/day
+  Change: +3.952 (+13.4%)
+
+Treated group (high-tariff origins: China):
+  Pre:  53.704 shipments/day
+  Post: 29.892 shipments/day
+  Change: -23.812 (-44.3%)
+
+Difference-in-Differences Estimate:
+  DiD effect: -27.764 shipments/day (-51.7%)
+  Interpretation: Tariffs caused -51.7% change in shipments from high-tariff countries
+
+=== CIRCUMVENTION-SPECIFIC DiD ANALYSIS ===
+
+For CHINESE SUPPLIERS only:
+
+Shipping FROM China (faces tariff):
+  Pre:  49.510 shipments/day
+  Post: 24.743 shipments/day
+  Change: -24.767 (-50.0%)
+
+Shipping FROM elsewhere (avoids tariff):
+  Pre:  1.141 shipments/day
+  Post: 2.743 shipments/day
+  Change: +1.601 (+140.3%)
+
+DiD Estimate: -26.369 shipments/day (-53.3%)
+  ✓ Chinese suppliers DECREASED shipments from China
+  ✓ While INCREASING shipments from elsewhere
+  ⚠️  Strong evidence of tariff circumvention!
+
+=== INTERRUPTED TIME SERIES ANALYSIS ===
+Using raw daily data
+
+Segmented Regression Results:
+  Model without controls: R² = 0.048
+  Model with controls: R² = 0.085
+  Durbin-Watson: 2.089 (2.0 = no autocorrelation)
+
+  Pre-tariff trend: -0.0292 shipments/period
+  Immediate level change: -25.15 shipments/period
+  Post-tariff trend change: +0.1941 shipments/period
+  Weekend effect: -14.20 shipments/period
+
+=== EFFECT SIZE ANALYSIS (By Origin Country) ===
+
+Top origin countries by effect size:
+  KR:
+    Cohen's d: +0.539 (medium)
+    Rate change: 1.74 → 3.12 (+79.6%)
+  MY:
+    Cohen's d: +0.526 (medium)
+    Rate change: 0.92 → 1.96 (+112.8%)
+  CN:
+    Cohen's d: -0.439 (small)
+    Rate change: 53.70 → 29.89 (-44.3%)
+  IT:
+    Cohen's d: -0.373 (small)
+    Rate change: 0.97 → 0.37 (-61.9%)
+  SG:
+    Cohen's d: +0.285 (small)
+    Rate change: 3.91 → 4.46 (+14.2%)
+
+=== SUPPLIER MIGRATION ANALYSIS ===
+
+Thresholds:
+  Pre-tariff China volume: 50+ shipments
+  Post-tariff SE Asia volume: 10+ shipments
+  Post-tariff SE Asia rate: 0.1+ shipments/day
+No shipper column found
+
+=== CHINESE SUPPLIER ROUTING ANALYSIS ===
+
+Total Chinese supplier shipments: 62,138
+
+Seasonal Comparison (Apr-Sep only):
+  Pre-tariff: 549 days
+  Post-tariff: 241 days
+
+Chinese suppliers routing summary:
+  FROM CHINA:    57.49 → 24.74/day (-57.0%)
+  FROM ELSEWHERE: 1.07 → 2.74/day (+155.2%)
+
+Top non-China origins (post-tariff):
+  KR: 342 shipments (1.42/day)
+  DE: 96 shipments (0.40/day)
+  VN: 88 shipments (0.37/day)
+  CA: 22 shipments (0.09/day)
+  ES: 21 shipments (0.09/day)
+  MY: 14 shipments (0.06/day)
+  TW: 10 shipments (0.04/day)
+  SG: 10 shipments (0.04/day)
+  LK: 9 shipments (0.04/day)
+  IN: 9 shipments (0.04/day)
+
+=== COMPREHENSIVE STATISTICAL TESTS ===
+
+Non-China routing (Welch's t-test):
+  t = 3.964, p = 9.47e-05 ***
+
+China routing (Welch's t-test):
+  t = -10.534, p = 4.21e-24 ***
+
+Non-China routing (Mann-Whitney U):
+  U = 26756, p = 1.86e-05 ***
+
+China routing (Mann-Whitney U):
+  U = 34685, p = 2.53e-23 ***
+
+================================================================================
+SUMMARY OF FINDINGS
+================================================================================
+
+1. CAUSAL EFFECT (DiD - Origin-Based)
+   Treatment effect: -27.764 shipments/day (-51.7%)
+
+2. CIRCUMVENTION EFFECT (DiD - Chinese Suppliers)
+   Effect: -26.369 shipments/day (-53.3%)
+
+3. TEMPORAL DYNAMICS (ITSA)
+   Immediate impact: -25.15 shipments/day
+   Trend change: +0.1941 per day
+   Model fit (R²): 0.085
+
+4. EFFECT SIZES
+   Large effects: 0 countries
+   Medium effects: 2 countries
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
+Data loaded: 106,309 shipments
+Pre-tariff: 1096 days
+Post-tariff: 241 days
+
+================================================================================
+WEIGHT PER SHIPMENT ANALYSIS
+================================================================================
+
+Metric                              Pre-Tariff     Post-Tariff       Change
+---------------------------------------------------------------------------
+Mean weight (kg)                         6,184           8,164       +32.0%
+Median weight (kg)                       4,858           6,562
+
+Statistical Tests:
+  Welch's t-test: t=26.639, p=3.86e-154 ***
+  Mann-Whitney U: U=485,283,310, p=0.00e+00 ***
+  Cohen's d: 0.250 (small)
+
+================================================================================
+WEIGHT BY ORIGIN COUNTRY
+================================================================================
+
+Country         Pre kg/day     Post kg/day     Change      p-value
+-----------------------------------------------------------------
+CN                 368,575         255,083     -30.8%   4.49e-08 ***
+VN                  93,637         127,689     +36.4%   1.87e-08 ***
+SG                  26,096          29,490     +13.0%   7.98e-02 
+KR                  12,700          24,109     +89.8%   3.31e-05 ***
+MY                   7,508          12,334     +64.3%   6.25e-02 
+ID                   3,814          12,968    +240.0%   4.39e-05 ***
+IT                   2,731             838     -69.3%   2.27e-02 *
+DE                   7,568          12,146     +60.5%   7.59e-02 
+TW                   4,771           6,688     +40.2%   5.14e-02 
+IN                   2,678           2,701      +0.9%   9.80e-01 
+
+================================================================================
+CHINESE SUPPLIER WEIGHT ANALYSIS
+================================================================================
+
+--- From China (faces tariff) ---
+  Mean weight: 5,851 → 8,462 kg (+44.6%)
+  Median weight: 4,760 → 7,920 kg
+  Mann-Whitney p-value: 0.0000 ***
+
+--- From Elsewhere (avoids tariff) ---
+  Mean weight: 7,334 → 10,683 kg (+45.7%)
+  Median weight: 6,278 → 6,851 kg
+  Mann-Whitney p-value: 0.0000 ***
+
+--- Non-China Origins for Chinese Suppliers (Post-Tariff) ---
+
+Origin             Count    Mean (kg)     Median     Daily Total
+-----------------------------------------------------------------
+KR                   342        7,372      5,954          10,462
+DE                    96       19,627     15,928           7,818
+VN                    88        9,941      7,217           3,630
+CA                    22       17,429     18,284           1,591
+ES                    21        9,134      8,034             796
+MY                    14        6,534      4,438             380
+TW                    10       13,479     13,764             559
+SG                    10        5,518      3,378             229
+LK                     9        9,308     10,353             348
+IN                     9       12,492     14,095             467
