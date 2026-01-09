@@ -26,7 +26,7 @@ import torch.nn as nn
 # =============================================================================
 
 st.set_page_config(
-    page_title="International Shipments Analysis - Shoes",
+    page_title="International Shipments Analysis - Footwear",
     page_icon="shoe",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -277,31 +277,23 @@ def predict_cost_real(supplier_country, carrier_scac, departure_port,
         month_sin = math.sin(2 * math.pi * month_idx / 12)
         month_cos = math.cos(2 * math.pi * month_idx / 12)
         
-        # Default/median values for features user doesn't provide
-        feature_defaults = {
+        # Start with training means as defaults (from scaler)
+        feature_defaults = {}
+        if scaler and 'means' in scaler:
+            for col in scaler['means'].index:
+                feature_defaults[col] = scaler['means'][col]
+        
+        # Override with user-provided values
+        feature_defaults.update({
             'Containers Count': containers_count,
-            'arrival_year': 2025,
-            'day_of_year': 180,
-            'Quantity': 5000,
             'TEU': teu,
-            'route_freq': 50,
-            'dept_port_volume': 10000,
-            'arr_port_volume': 10000,
-            'maritime_distance': 12000,
-            'company_avg_cost': 50,
-            'company_freq': 20,
-            'months_since_start': 24,
-            'quantity_per_teu': 2500,
             'teu_per_container': teu / max(containers_count, 1),
-            'volume_freq_interaction': 500000,
-            'port_volume_ratio': 1.0,
             'month_sin': month_sin,
             'month_cos': month_cos,
             'top_company': 1 if top_company else 0,
             'top_supplier': 1 if top_supplier else 0,
             'top_company_supplier': 1 if (top_company and top_supplier) else 0,
-            'garment': 0
-        }
+        })
         
         # Handle one-hot encoded Category_openAI columns
         # Find all Category_openAI columns in feature_names and set the matching one to 1
@@ -478,10 +470,10 @@ st.sidebar.caption(f"Updated: {ANALYSIS_RESULTS.get('summary', {}).get('last_upd
 # =============================================================================
 
 if page == "Overview":
-    st.title("Footwear Import Analytics Platform")
+    st.title("International Shipments Analysis - Footwear")
     
     st.markdown("""
-    Enterprise analytics platform for monitoring tariff impacts and optimizing import costs.
+    Enterprise analytics platform for monitoring tariff impacts and predicting import costs.
     """)
     
     # Check if data is loaded

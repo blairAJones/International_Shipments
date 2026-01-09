@@ -26,5 +26,6 @@ __pycache__/
 outputs/shoes_cleaned.csv
 outputs/shoes_with_features.csv
 outputs/models/delay_model.joblib
-*.csv
 *.joblib
+
+test.ipynb
