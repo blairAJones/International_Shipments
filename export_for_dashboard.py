@@ -274,16 +274,25 @@ def export_dashboard_data():
         results['monthly'] = monthly.to_dict('records')
         
         # -------------------------------------------------------------------------
-        # 4. COST MODEL - Train neural network
+        # 4. COST MODEL - Train neural network on ALL CIF data (not filtered by START_DATE)
         # -------------------------------------------------------------------------
-        if 'Value in USD (CIF)' in df.columns and 'Weight' in df.columns:
+        print("\n" + "-" * 40)
+        print("Training cost prediction model (Neural Network)...")
+        print("NOTE: Using ALL available CIF data (not filtered to tariff analysis period)")
+        
+        # Load full dataset for cost model (not filtered by START_DATE)
+        df_cost = pd.read_csv(INPUT_CSV)
+        df_cost['arrival_date'] = pd.to_datetime(df_cost['Arrival Date'], errors='coerce')
+        print(f"  Loaded {len(df_cost):,} total rows for cost model")
+        
+        if 'Value in USD (CIF)' in df_cost.columns and 'Weight' in df_cost.columns:
             print("\n" + "-" * 40)
             print("Training cost prediction model (Neural Network)...")
             
             # Check for Category_openAI column (product type)
-            if 'Category_openAI' in df.columns:
-                print(f"\n✓ Found Category_openAI column with {df['Category_openAI'].nunique()} unique categories")
-                print(f"  Top categories: {df['Category_openAI'].value_counts().head(5).to_dict()}")
+            if 'Category_openAI' in df_cost.columns:
+                print(f"\n✓ Found Category_openAI column with {df_cost['Category_openAI'].nunique()} unique categories")
+                print(f"  Top categories: {df_cost['Category_openAI'].value_counts().head(5).to_dict()}")
             else:
                 print("\n⚠️  WARNING: 'Category_openAI' column not found - product type won't be a feature")
             
@@ -291,7 +300,7 @@ def export_dashboard_data():
                 from models.neural import run_nn_pipeline
                 
                 nn_results = run_nn_pipeline(
-                    df,
+                    df_cost,
                     model_type="attention",
                     num_epochs=500,
                     batch_size=64,

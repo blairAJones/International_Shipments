@@ -1,5 +1,5 @@
 ================================================================================
-TARIFF ANALYSIS EXPORT - 2026-01-09 12:22:03
+TARIFF ANALYSIS EXPORT - 2026-01-09 15:22:21
 ================================================================================
 
 Loading data from outputs/shoes_with_features.csv...
@@ -234,73 +234,78 @@ Generating monthly time series...
 
 ----------------------------------------
 Training cost prediction model (Neural Network)...
+NOTE: Using ALL available CIF data (not filtered to tariff analysis period)
+  Loaded 165,524 total rows for cost model
+
+----------------------------------------
+Training cost prediction model (Neural Network)...
 
 ✓ Found Category_openAI column with 8 unique categories
-  Top categories: {'Shoes': 64110, 'Athletic Shoes': 19094, 'Casual Sneakers': 13377, 'Dress Shoes': 6047, 'Work Shoes': 1561}
+  Top categories: {'Shoes': 101302, 'Athletic Shoes': 27980, 'Casual Sneakers': 20122, 'Dress Shoes': 9602, 'Boots': 2788}
 Using device: cpu
-Filtered outliers: 106,309 → 9,236 rows (keeping 15 < cost_per_kg <= 259.7)
+Filtered outliers: 165,524 → 15,181 rows (keeping 15 < cost_per_kg <= 208.3)
 Numerical: 15, Bool: 4, One-hot: 1, Embed: 6
-Train: 7,388, Test: 1,848
+Train: 12,144, Test: 3,037
 Model: attention, Parameters: 30,893
-Epoch 0: Train RMSE=26.6889, Val RMSE=26.0508
-Epoch 20: Train RMSE=6.4300, Val RMSE=7.7236
-Epoch 40: Train RMSE=5.5206, Val RMSE=7.4289
-Epoch 60: Train RMSE=5.5235, Val RMSE=7.5599
-Epoch 80: Train RMSE=5.3865, Val RMSE=7.5089
-Epoch 100: Train RMSE=5.4196, Val RMSE=7.5056
-Epoch 120: Train RMSE=5.3293, Val RMSE=7.4523
-Epoch 140: Train RMSE=5.4060, Val RMSE=7.5174
-Epoch 160: Train RMSE=5.3730, Val RMSE=7.4560
-Epoch 180: Train RMSE=5.5520, Val RMSE=7.5769
-Epoch 200: Train RMSE=5.3784, Val RMSE=7.4716
-Epoch 220: Train RMSE=5.5126, Val RMSE=7.5381
-Epoch 240: Train RMSE=5.3863, Val RMSE=7.5085
-Epoch 260: Train RMSE=5.4177, Val RMSE=7.4998
-Epoch 280: Train RMSE=5.3482, Val RMSE=7.4522
-Epoch 300: Train RMSE=5.3176, Val RMSE=7.4583
-Epoch 320: Train RMSE=5.4051, Val RMSE=7.4895
-Epoch 340: Train RMSE=5.4095, Val RMSE=7.5097
-Epoch 360: Train RMSE=5.5819, Val RMSE=7.5946
-Epoch 380: Train RMSE=5.4806, Val RMSE=7.5303
-Epoch 400: Train RMSE=5.3602, Val RMSE=7.5144
-Epoch 420: Train RMSE=5.3345, Val RMSE=7.4705
-Epoch 440: Train RMSE=5.3684, Val RMSE=7.4972
-Epoch 460: Train RMSE=5.5247, Val RMSE=7.5772
-Epoch 480: Train RMSE=5.4518, Val RMSE=7.5286
+Epoch 0: Train RMSE=21.4412, Val RMSE=22.0317
+Epoch 20: Train RMSE=5.0043, Val RMSE=6.4286
+Epoch 40: Train RMSE=3.9126, Val RMSE=6.3030
+Epoch 60: Train RMSE=4.1946, Val RMSE=6.8247
+Epoch 80: Train RMSE=4.0291, Val RMSE=6.6679
+Epoch 100: Train RMSE=3.8136, Val RMSE=6.4960
+Epoch 120: Train RMSE=3.7577, Val RMSE=6.4954
+Epoch 140: Train RMSE=3.7424, Val RMSE=6.4539
+Epoch 160: Train RMSE=3.9885, Val RMSE=6.6694
+Epoch 180: Train RMSE=3.7396, Val RMSE=6.4116
+Epoch 200: Train RMSE=3.9173, Val RMSE=6.6200
+Epoch 220: Train RMSE=3.9001, Val RMSE=6.5512
+Epoch 240: Train RMSE=3.7362, Val RMSE=6.4285
+Epoch 260: Train RMSE=3.8215, Val RMSE=6.5193
+Epoch 280: Train RMSE=3.9132, Val RMSE=6.6266
+Epoch 300: Train RMSE=4.0403, Val RMSE=6.7050
+Epoch 320: Train RMSE=3.9151, Val RMSE=6.6113
+Epoch 340: Train RMSE=3.9615, Val RMSE=6.6356
+Epoch 360: Train RMSE=4.1104, Val RMSE=6.7960
+Epoch 380: Train RMSE=4.0897, Val RMSE=6.7318
+Epoch 400: Train RMSE=4.0046, Val RMSE=6.7135
+Epoch 420: Train RMSE=3.8872, Val RMSE=6.5453
+Epoch 440: Train RMSE=3.6905, Val RMSE=6.4066
+Epoch 460: Train RMSE=3.9153, Val RMSE=6.5773
+Epoch 480: Train RMSE=4.3763, Val RMSE=6.9896
 
 ============================================================
 FINAL EVALUATION
 ============================================================
-Train RMSE: 5.4017, R²: 0.9248
-Test RMSE: 7.4982, R²: 0.8484
-Test Adjusted R²: 0.8462
-Test MAPE: 7.88%
+Train RMSE: 3.7845, R²: 0.9528
+Test RMSE: 6.4645, R²: 0.8752
+Test Adjusted R²: 0.8741
+Test MAPE: 7.73%
 
 Attention Feature Importance (Top 20):
-                     feature  attention
-       Category_openAI_Boots   0.128053
-                 top_company   0.077441
-Category_openAI_Hiking Boots   0.056571
-     Category_openAI_Sandals   0.046406
-           port_volume_ratio   0.043414
-  Category_openAI_Work Shoes   0.042819
- Category_openAI_Dress Shoes   0.031020
-     Carrier SCAC Code_emb_6   0.029191
-       Category_openAI_Shoes   0.026665
-              route_id_emb_2   0.023213
-            Containers Count   0.018530
-                     garment   0.018464
-     Carrier SCAC Code_emb_0   0.018078
-                         TEU   0.016042
-     Carrier SCAC Code_emb_1   0.015547
-     volume_freq_interaction   0.015376
-                   month_sin   0.015030
-      Supplier Country_emb_3   0.014284
-        top_company_supplier   0.014194
-                top_supplier   0.013934
+                        feature  attention
+   Category_openAI_Hiking Boots   0.189889
+     Category_openAI_Work Shoes   0.094704
+        Carrier SCAC Code_emb_1   0.061153
+          Category_openAI_Boots   0.058687
+    Category_openAI_Dress Shoes   0.058636
+        Category_openAI_Sandals   0.036499
+                 route_id_emb_2   0.028760
+                            TEU   0.025627
+                 route_id_emb_1   0.025169
+                   top_supplier   0.017016
+         Destination Port_emb_1   0.015075
+         Supplier Country_emb_0   0.013106
+Category_openAI_Casual Sneakers   0.012455
+           Departure Port_emb_0   0.012419
+        Carrier SCAC Code_emb_6   0.012304
+          Category_openAI_Shoes   0.012279
+           Departure Port_emb_5   0.011992
+       company_name_clean_emb_5   0.010493
+           Departure Port_emb_4   0.010387
+               Containers Count   0.010273
 Saved model to outputs/dashboard_data/nn_model.pt
 Saved metadata to outputs/dashboard_data/nn_model.meta.joblib
-  R² = 0.848, RMSE = $7.50/kg
+  R² = 0.875, RMSE = $6.46/kg
 
 ================================================================================
 SAVING RESULTS
@@ -310,11 +315,11 @@ SAVING RESULTS
 ✓ Report saved to outputs/dashboard_data/tariff_analysis_report_export.txt
 
 Files created in outputs/dashboard_data/:
-  - nn_model.meta.joblib (15.3 KB)
+  - nn_model.meta.joblib (19.9 KB)
   - nn_model.pt (130.7 KB)
   - model_features.json (296 bytes)
   - cost_model.joblib (457.8 KB)
   - tariff_analysis_report.txt (7.2 KB)
-  - analysis_results.json (9.7 KB)
-  - tariff_analysis_report_export.txt (7.9 KB)
+  - analysis_results.json (9.6 KB)
+  - tariff_analysis_report_export.txt (8.0 KB)
   - cost_scaler.joblib (1.4 KB)

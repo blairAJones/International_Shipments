@@ -583,7 +583,7 @@ if page == "Overview":
             fig.add_trace(go.Scatter(
                 x=monthly_df['month'],
                 y=monthly_df['treated'],
-                name='High-Tariff Origins (CN, IN, BR, CA)',
+                name='High-Tariff Origins (CN)',
                 line=dict(color='#dc3545', width=2),
                 mode='lines+markers'
             ))
@@ -591,7 +591,7 @@ if page == "Overview":
             fig.add_trace(go.Scatter(
                 x=monthly_df['month'],
                 y=monthly_df['control'],
-                name='Normal-Tariff Origins',
+                name='Others',
                 line=dict(color='#198754', width=2),
                 mode='lines+markers'
             ))
@@ -631,7 +631,7 @@ if page == "Overview":
         if st.button("📤 Batch Upload", use_container_width=True):
             st.session_state.nav_to = "Batch Upload"
             st.rerun()
-        st.caption("Score entire shipment manifests for cost prediction")
+        st.caption("Score entire shipment details for cost prediction")
     
     # Feature importance
     st.markdown("---")
@@ -890,7 +890,7 @@ elif page == "Tariff Impact":
                 x=['Pre-Tariff', 'Post-Tariff'],
                 y=[ANALYSIS_RESULTS['did']['control_pre'], ANALYSIS_RESULTS['did']['control_post']],
                 mode='lines+markers',
-                name='Control (Normal Tariff)',
+                name='Control (Others)',
                 line=dict(color='green', width=3),
                 marker=dict(size=14)
             ))
@@ -1016,7 +1016,7 @@ elif page == "Tariff Impact":
         - **Seasonally-adjusted comparison**: Apr-Sep post-tariff vs Apr-Sep pre-tariff (controls for seasonal patterns)
         - **Negative Binomial tests**: Used for shipment counts (accounts for overdispersion in count data)
         - **Mann-Whitney U tests**: Used for weight comparisons (non-parametric, no normality assumption)
-        - **DiD design**: High-tariff origins (CN, IN, BR, CA) vs normal-tariff origins as control group
+        - **DiD design**: High-tariff origins (CN) vs others as control group
         """)
         
         col1, col2 = st.columns(2)
@@ -1171,7 +1171,7 @@ elif page == "Tariff Impact":
 
 elif page == "Batch Upload":
     st.title("Batch Cost Prediction")
-    st.markdown("Upload a shipment manifest to get CIF cost predictions for all entries.")
+    st.markdown("Upload a shipment listing to get CIF cost predictions for all entries.")
     
     # Check if model is loaded
     if COST_MODEL is None or MODEL_METADATA is None:

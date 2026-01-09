@@ -196,7 +196,7 @@
     "analysis_period": "2022-04-01 to 2025-11-27",
     "pre_tariff_days": 1097,
     "post_tariff_days": 239,
-    "last_updated": "2026-01-09 12:22:07",
+    "last_updated": "2026-01-09 15:22:25",
     "origins_count": 65,
     "high_tariff_origins": [
       "CN"
@@ -427,54 +427,54 @@
   ],
   "cost_model": {
     "model_type": "Neural Network (attention)",
-    "r2": 0.848,
-    "rmse": 7.5,
-    "adj_r2": 0.846,
-    "mape": 7.9,
+    "r2": 0.875,
+    "rmse": 6.46,
+    "adj_r2": 0.874,
+    "mape": 7.7,
     "train_metrics": {
-      "r2": 0.925,
-      "rmse": 5.4
+      "r2": 0.953,
+      "rmse": 3.78
     },
     "top_features": [
       {
-        "feature": "Category_openAI_Boots",
-        "importance": 0.1281
-      },
-      {
-        "feature": "top_company",
-        "importance": 0.0774
-      },
-      {
         "feature": "Category_openAI_Hiking Boots",
-        "importance": 0.0566
-      },
-      {
-        "feature": "Category_openAI_Sandals",
-        "importance": 0.0464
-      },
-      {
-        "feature": "port_volume_ratio",
-        "importance": 0.0434
+        "importance": 0.1899
       },
       {
         "feature": "Category_openAI_Work Shoes",
-        "importance": 0.0428
+        "importance": 0.0947
+      },
+      {
+        "feature": "Carrier SCAC Code_emb_1",
+        "importance": 0.0612
+      },
+      {
+        "feature": "Category_openAI_Boots",
+        "importance": 0.0587
       },
       {
         "feature": "Category_openAI_Dress Shoes",
-        "importance": 0.031
+        "importance": 0.0586
       },
       {
-        "feature": "Carrier SCAC Code_emb_6",
-        "importance": 0.0292
-      },
-      {
-        "feature": "Category_openAI_Shoes",
-        "importance": 0.0267
+        "feature": "Category_openAI_Sandals",
+        "importance": 0.0365
       },
       {
         "feature": "route_id_emb_2",
-        "importance": 0.0232
+        "importance": 0.0288
+      },
+      {
+        "feature": "TEU",
+        "importance": 0.0256
+      },
+      {
+        "feature": "route_id_emb_1",
+        "importance": 0.0252
+      },
+      {
+        "feature": "top_supplier",
+        "importance": 0.017
       }
     ]
   }
